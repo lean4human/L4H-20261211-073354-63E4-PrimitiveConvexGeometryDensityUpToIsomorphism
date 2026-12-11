@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073354-63E4-PrimitiveConvexGeometryDensityUpToIsomorphism",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $g_n$ be the number of isomorphism classes of convex geometries on an $n$-element ground set, and let $p_n$ count the classes whose geometries are primitive. Does the fraction of primitive classes tend to one?\n$$\n\\lim_{n\\to\\infty}\\frac{p_n}{g_n}=1\\,?\n$$\nEquivalently, for every real $\\varepsilon>0$, does there exist an integer $N\\ge 1$ such that $\\lvert p_n/g_n-1\\rvert<\\varepsilon$ for every integer $n\\ge N$?",
+          "title": "Are almost all isomorphism classes of convex geometries primitive?",
+          "value": "The problem asks whether classes admitting a nontrivial resolution form an asymptotically vanishing proportion of all isomorphism classes of finite convex geometries."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $g_n$ 为基集有 $n$ 个元素的凸几何的同构类数，设 $p_n$ 为其中原始凸几何的同构类数。原始同构类的比例是否趋于一？\n$$\n\\lim_{n\\to\\infty}\\frac{p_n}{g_n}=1\\,?\n$$\n等价地，对每个实数 $\\varepsilon>0$，是否存在整数 $N\\ge 1$，使得对每个整数 $n\\ge N$ 都有 $\\lvert p_n/g_n-1\\rvert<\\varepsilon$？",
+          "title": "按同构类计数，几乎所有凸几何都是原始的吗？",
+          "value": "本题询问在有限凸几何的所有同构类中，可以非平凡分解的同构类所占比例是否趋于零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Domenico Cantone",
+          "Jean-Paul Doignon",
+          "Alfio Giarlotta",
+          "Stephen Watson"
+        ],
+        "locator": "Section Six, fourth item, printed page twenty-seven, the question about convex geometries counted up to isomorphism.",
+        "path": "README.md",
+        "prior_credit": "Cantone, Doignon, Giarlotta, and Watson posed the question and established the shrinkability criterion used to express primitivity in the formal statement.",
+        "revision": "2d236a888f895692f6148d7beb01dad1be03debe",
+        "sha256": "01559f3ed58603a2bd1af02deb781847e8196b7faf138b35f3dd6bdf638c653f"
+      },
+      "state": "preparing",
+      "target_digest": "c6a35f88d7093555675100ecc4783e6e73fd6837b16c5c65308a5259bdd83092"
+    }
+  }
 }
