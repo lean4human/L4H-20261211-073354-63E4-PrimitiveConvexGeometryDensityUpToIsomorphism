@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A convex geometry on a finite nonempty set $X$ is a family $\\mathcal G$ of subsets of $X$ that contains the empty set, is closed under pairwise intersections, and satisfies the following extension axiom. For each $G\\in\\mathcal G$ with $G\\ne X$, some $x\\in X\\setminus G$ satisfies $G\\cup\\{x\\}\\in\\mathcal G$.",
+      "id": "finite-convex-geometry",
+      "lean_fragment": "let isGeometry := fun (n : ℕ) (closed : Set (Set (Fin n))) =>\n    ∅ ∈ closed ∧\n    (∀ A B : Set (Fin n), A ∈ closed → B ∈ closed → A ∩ B ∈ closed) ∧\n    (∀ A : Set (Fin n), A ∈ closed → A ≠ Set.univ →\n      ∃ x : Fin n, x ∉ A ∧ insert x A ∈ closed)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An isomorphism from $(X,\\mathcal G)$ to $(Y,\\mathcal H)$ is a bijection $\\sigma:X\\to Y$ such that $A\\in\\mathcal G$ if and only if $\\sigma[A]\\in\\mathcal H$ for every $A\\subseteq X$.",
+      "id": "isomorphism",
+      "lean_fragment": "let isIsomorphic := fun (n : ℕ) (first second : Set (Set (Fin n))) =>\n    ∃ σ : Equiv.Perm (Fin n), ∀ A : Set (Fin n),\n      A ∈ first ↔ Set.image (fun x : Fin n => σ x) A ∈ second",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A geometry is primitive if it cannot be written as a resolution whose base has at least two elements and at least one of whose fibers has at least two elements. By the authors' shrinkability theorem, this is equivalent to the absence of a subset $S\\subseteq X$ with $1<|S|<|X|$ satisfying both of the following conditions.",
+      "id": "primitive-and-eligible-fiber",
+      "lean_fragment": "let isPrimitive := fun (n : ℕ) (closed : Set (Set (Fin n))) =>\n    ¬ ∃ S : Set (Fin n),\n      S ≠ Set.univ ∧\n      (∃ x y : Fin n, x ∈ S ∧ y ∈ S ∧ x ≠ y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $G\\in\\mathcal G$, if $G\\cap S\\ne S$, then $G\\setminus S\\in\\mathcal G$.",
+      "id": "shrinkability-first-condition",
+      "lean_fragment": "(∀ G : Set (Fin n), G ∈ closed → G ∩ S ≠ S → G \\ S ∈ closed)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $G,H\\in\\mathcal G$, if $G\\cap S\\ne\\varnothing$ and $G\\setminus S\\in\\mathcal G$, then $(G\\setminus S)\\cup(H\\cap S)\\in\\mathcal G$.",
+      "id": "shrinkability-second-condition",
+      "lean_fragment": "(∀ G H : Set (Fin n), G ∈ closed → H ∈ closed →\n        (G ∩ S).Nonempty → G \\ S ∈ closed → (G \\ S) ∪ (H ∩ S) ∈ closed)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $g_n$ be the number of isomorphism classes of convex geometries on an $n$-element ground set, and let $p_n$ count the classes whose geometries are primitive.",
+      "id": "isomorphism-class-counts",
+      "lean_fragment": "let fraction := fun n : ℕ =>\n    let Geometry :=\n      {closed : Set (Set (Fin n)) // 0 < n ∧ isGeometry n closed}\n    let PrimitiveGeometry :=\n      {closed : Set (Set (Fin n)) // 0 < n ∧ isGeometry n closed ∧ isPrimitive n closed}\n    let AllClasses := Quot (fun first second : Geometry =>\n      isIsomorphic n first.1 second.1)\n    let PrimitiveClasses := Quot (fun first second : PrimitiveGeometry =>\n      isIsomorphic n first.1 second.1)\n    (Nat.card PrimitiveClasses : ℝ) / (Nat.card AllClasses : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the fraction of primitive classes tend to one?\n$$\n\\lim_{n\\to\\infty}\\frac{p_n}{g_n}=1\\,?\n$$\nEquivalently, for every real $\\varepsilon>0$, does there exist an integer $N\\ge 1$ such that $\\lvert p_n/g_n-1\\rvert<\\varepsilon$ for every integer $n\\ge N$?",
+      "id": "limit-one",
+      "lean_fragment": "Filter.Tendsto fraction Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d236a888f895692f6148d7beb01dad1be03debe",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes closed families on finite ground sets, counts their classes under relabeling, and expresses the limiting proportion of primitive classes. Each isomorphism class contributes exactly once.",
+      "credit": "Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta, and Stephen Watson posed both counting questions and proved the shrinkability criterion used to express primitivity. This entry records their question about counting up to isomorphism.",
+      "motivation": "Resolution builds convex geometries by replacing base points with fibers. The question asks whether structures admitting a nontrivial resolution account for a vanishing proportion of isomorphism classes as the ground set grows.",
+      "statement": "For each positive integer $n$, let $g_n$ be the number of isomorphism classes of convex geometries on an $n$-element ground set, and let $p_n$ count the classes whose geometries are primitive. Does the fraction of primitive classes tend to one?\n$$\n\\lim_{n\\to\\infty}\\frac{p_n}{g_n}=1\\,?\n$$\nEquivalently, for every real $\\varepsilon>0$, does there exist an integer $N\\ge 1$ such that $\\lvert p_n/g_n-1\\rvert<\\varepsilon$ for every integer $n\\ge N$?",
+      "title": "Are almost all isomorphism classes of convex geometries primitive?"
+    },
+    "zh": {
+      "contribution": "形式化将有限基集上的凸几何表示为闭集族，用重标记定义同构后计数，并陈述原始类所占比例的极限。每个同构类恰好计数一次。",
+      "credit": "Domenico Cantone、Jean-Paul Doignon、Alfio Giarlotta 和 Stephen Watson 提出了两种计数问题，并证明了形式化中刻画原始性的可收缩性判据。本条登记的是他们提出的按同构类计数的子问。",
+      "motivation": "凸几何的分解用纤维替换基几何中的点。本题询问，随着基集大小增长，允许非平凡分解的同构类在全部同构类中所占的比例是否趋于零。",
+      "statement": "对每个正整数 $n$，设 $g_n$ 为基集有 $n$ 个元素的凸几何的同构类数，设 $p_n$ 为其中原始凸几何的同构类数。原始同构类的比例是否趋于一？\n$$\n\\lim_{n\\to\\infty}\\frac{p_n}{g_n}=1\\,?\n$$\n等价地，对每个实数 $\\varepsilon>0$，是否存在整数 $N\\ge 1$，使得对每个整数 $n\\ge N$ 都有 $\\lvert p_n/g_n-1\\rvert<\\varepsilon$？",
+      "title": "按同构类计数，几乎所有凸几何都是原始的吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073354-63E4-PrimitiveConvexGeometryDensityUpToIsomorphism",
+  "review_scope": {
+    "boundary_cases": "The one- and two-element ground sets have no proper subset containing two distinct points, so all their geometries are primitive. The zero-size index has empty counting subtypes and is irrelevant to the limit along the natural numbers.",
+    "correspondence": {
+      "conclusion": "The real ratio of the number of primitive isomorphism classes to the number of all isomorphism classes tends to one along increasing natural ground-set sizes. Real convergence to one yields exactly the manuscript’s positive-error condition.",
+      "correspondence": "A bijection to the standard finite set transports each closed family and the shrinkability test. Permutations implement the source isomorphism, quotients give unit weight to each class, and natural cardinalities are cast to reals before division.",
+      "definitions": "Definition Two point One gives the three closed-family axioms, and the second footnote gives isomorphism by a bijection preserving and reflecting closedness. The definitions of resolutions, primitivity and shrinkability and the shrinkability theorem translate primitivity into the absence of a proper shrinkable subset of size at least two.",
+      "hypotheses": "For each positive ground-set size, the count ranges over all convex geometries with the three axioms. Primitivity is required for the numerator only. The domain includes arbitrary finite convex geometries.",
+      "reviewer": "site-review-yEjwzZmlsKSdqf8kj7Nc7mymdv6bXWTTTbLJBIIJ9-M",
+      "scope": "This entry covers the original authors’ separate up-to-isomorphism question in the fourth item. The labeled question and the earlier finite affine recognition questions are independently stated.",
+      "source_statement": "The fourth item of Section Six on printed and PDF page twenty-seven of the first arXiv version explicitly asks whether the primitive fraction tends to one when convex geometries are counted up to isomorphism."
+    },
+    "dependencies": "The source bridge is the authors’ shrinkability theorem for all finite convex geometries. The formal statement uses Mathlib sets, permutations, quotients, cardinality and real filter convergence. Server elaboration is a separate check.",
+    "domains": "The ground set is finite, with positive size for each counted geometry. Closed families contain subsets of that ground set. The sequence is indexed by natural numbers and its values are real numbers.",
+    "nonvacuity": "At each positive size the family of all subsets is a convex geometry. Consequently the denominator has a class and is positive, and the real ratio is well defined at every size mentioned in the source.",
+    "preparer": "site-publication-2d236a888f895692f6148d7beb01dad1be03debe",
+    "reviewer": "site-review-yEjwzZmlsKSdqf8kj7Nc7mymdv6bXWTTTbLJBIIJ9-M",
+    "source_sha256": "01559f3ed58603a2bd1af02deb781847e8196b7faf138b35f3dd6bdf638c653f",
+    "target_digest": "c6a35f88d7093555675100ecc4783e6e73fd6837b16c5c65308a5259bdd83092"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Domenico Cantone",
+      "Jean-Paul Doignon",
+      "Alfio Giarlotta",
+      "Stephen Watson"
+    ],
+    "locator": "Section Six, fourth item, printed page twenty-seven, the question about convex geometries counted up to isomorphism.",
+    "path": "README.md",
+    "prior_credit": "Cantone, Doignon, Giarlotta, and Watson posed the question and established the shrinkability criterion used to express primitivity in the formal statement.",
+    "revision": "2d236a888f895692f6148d7beb01dad1be03debe",
+    "sha256": "01559f3ed58603a2bd1af02deb781847e8196b7faf138b35f3dd6bdf638c653f"
+  },
+  "source_digest": "01559f3ed58603a2bd1af02deb781847e8196b7faf138b35f3dd6bdf638c653f",
+  "sources": {
+    "README.md": {
+      "sha256": "01559f3ed58603a2bd1af02deb781847e8196b7faf138b35f3dd6bdf638c653f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isGeometry := fun (n : ℕ) (closed : Set (Set (Fin n))) =>\n    ∅ ∈ closed ∧\n    (∀ A B : Set (Fin n), A ∈ closed → B ∈ closed → A ∩ B ∈ closed) ∧\n    (∀ A : Set (Fin n), A ∈ closed → A ≠ Set.univ →\n      ∃ x : Fin n, x ∉ A ∧ insert x A ∈ closed)\n  let isPrimitive := fun (n : ℕ) (closed : Set (Set (Fin n))) =>\n    ¬ ∃ S : Set (Fin n),\n      S ≠ Set.univ ∧\n      (∃ x y : Fin n, x ∈ S ∧ y ∈ S ∧ x ≠ y) ∧\n      (∀ G : Set (Fin n), G ∈ closed → G ∩ S ≠ S → G \\ S ∈ closed) ∧\n      (∀ G H : Set (Fin n), G ∈ closed → H ∈ closed →\n        (G ∩ S).Nonempty → G \\ S ∈ closed → (G \\ S) ∪ (H ∩ S) ∈ closed)\n  let isIsomorphic := fun (n : ℕ) (first second : Set (Set (Fin n))) =>\n    ∃ σ : Equiv.Perm (Fin n), ∀ A : Set (Fin n),\n      A ∈ first ↔ Set.image (fun x : Fin n => σ x) A ∈ second\n  let fraction := fun n : ℕ =>\n    let Geometry :=\n      {closed : Set (Set (Fin n)) // 0 < n ∧ isGeometry n closed}\n    let PrimitiveGeometry :=\n      {closed : Set (Set (Fin n)) // 0 < n ∧ isGeometry n closed ∧ isPrimitive n closed}\n    let AllClasses := Quot (fun first second : Geometry =>\n      isIsomorphic n first.1 second.1)\n    let PrimitiveClasses := Quot (fun first second : PrimitiveGeometry =>\n      isIsomorphic n first.1 second.1)\n    (Nat.card PrimitiveClasses : ℝ) / (Nat.card AllClasses : ℝ)\n  Filter.Tendsto fraction Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "c6a35f88d7093555675100ecc4783e6e73fd6837b16c5c65308a5259bdd83092"
+  },
+  "target_id": "proposition"
+}
