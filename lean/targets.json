@@ -24,6 +24,30 @@
           "value": "本题询问在有限凸几何的所有同构类中，可以非平凡分解的同构类所占比例是否趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "The one- and two-element ground sets have no proper subset containing two distinct points, so all their geometries are primitive. The zero-size index has empty counting subtypes and is irrelevant to the limit along the natural numbers.",
+        "correspondence": {
+          "conclusion": "The real ratio of the number of primitive isomorphism classes to the number of all isomorphism classes tends to one along increasing natural ground-set sizes. Real convergence to one yields exactly the manuscript’s positive-error condition.",
+          "correspondence": "A bijection to the standard finite set transports each closed family and the shrinkability test. Permutations implement the source isomorphism, quotients give unit weight to each class, and natural cardinalities are cast to reals before division.",
+          "definitions": "Definition Two point One gives the three closed-family axioms, and the second footnote gives isomorphism by a bijection preserving and reflecting closedness. The definitions of resolutions, primitivity and shrinkability and the shrinkability theorem translate primitivity into the absence of a proper shrinkable subset of size at least two.",
+          "hypotheses": "For each positive ground-set size, the count ranges over all convex geometries with the three axioms. Primitivity is required for the numerator only. The domain includes arbitrary finite convex geometries.",
+          "reviewer": "site-review-yEjwzZmlsKSdqf8kj7Nc7mymdv6bXWTTTbLJBIIJ9-M",
+          "scope": "This entry covers the original authors’ separate up-to-isomorphism question in the fourth item. The labeled question and the earlier finite affine recognition questions are independently stated.",
+          "source_statement": "The fourth item of Section Six on printed and PDF page twenty-seven of the first arXiv version explicitly asks whether the primitive fraction tends to one when convex geometries are counted up to isomorphism."
+        },
+        "dependencies": "The source bridge is the authors’ shrinkability theorem for all finite convex geometries. The formal statement uses Mathlib sets, permutations, quotients, cardinality and real filter convergence. Server elaboration is a separate check.",
+        "domains": "The ground set is finite, with positive size for each counted geometry. Closed families contain subsets of that ground set. The sequence is indexed by natural numbers and its values are real numbers.",
+        "evidence": {
+          "audit_sha256": "576f89c6606cc30665ff6db628beca15b44c159d9d6013753e24b62eb6a41190",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d46be0a74d42dec11938a23c86c6d81f94199f0c89c4f0421c4344d5bb34d4aa"
+        },
+        "nonvacuity": "At each positive size the family of all subsets is a convex geometry. Consequently the denominator has a class and is positive, and the real ratio is well defined at every size mentioned in the source.",
+        "preparer": "site-publication-2d236a888f895692f6148d7beb01dad1be03debe",
+        "reviewer": "site-review-yEjwzZmlsKSdqf8kj7Nc7mymdv6bXWTTTbLJBIIJ9-M",
+        "source_sha256": "01559f3ed58603a2bd1af02deb781847e8196b7faf138b35f3dd6bdf638c653f",
+        "target_digest": "c6a35f88d7093555675100ecc4783e6e73fd6837b16c5c65308a5259bdd83092"
+      },
       "source": {
         "authors": [
           "Domenico Cantone",
@@ -37,7 +61,7 @@
         "revision": "2d236a888f895692f6148d7beb01dad1be03debe",
         "sha256": "01559f3ed58603a2bd1af02deb781847e8196b7faf138b35f3dd6bdf638c653f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6a35f88d7093555675100ecc4783e6e73fd6837b16c5c65308a5259bdd83092"
     }
   }
