@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The extension applies only to a closed set distinct from the full ground set. Starting at the empty set and extending finitely gives closedness of the full set.",
+      "clause": "finite-convex-geometry",
+      "conclusion": "A family passes the predicate exactly when it contains the empty set, is closed under pairwise intersection and admits a one-point extension for each proper closed set.",
+      "definitions": "The closed family is a set of subsets of the standard finite ground set. The Lean empty set, intersection and insertion encode the three operations in the source definition.",
+      "dependencies": "Finite relabeling from any ground set of the given size preserves the axioms. The source definition uses the same empty set, binary intersection and one-point enlargement.",
+      "hypotheses": "Definition Two point One takes the ground set finite and nonempty. The counting subtypes require strictly positive size, and the three axioms are shared by the numerator and denominator.",
+      "nonvacuity": "The full family of subsets satisfies the axioms on every positive finite ground set, since every proper subset leaves an available point.",
+      "quantifiers": "All candidate closed sets and each pair of closed sets are tested. For each proper closed set the extension point is existential and is selected outside that set.",
+      "scope_and_credit": "This is Definition Two point One of Cantone, Doignon, Giarlotta, and Watson on printed page two, in its general finite setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity and inverse permutations witness reflexivity and symmetry. Composing permutations preserves the closedness biconditional and gives transitivity.",
+      "clause": "isomorphism",
+      "conclusion": "The relation holds exactly for families representing isomorphic convex geometries, with closedness characterized in both directions.",
+      "definitions": "The relation uses the image under a permutation and equates membership in the original and transported closed families.",
+      "dependencies": "Images under bijections commute with the set operations in the shrinkability criterion. Hence primitivity is constant on each quotient class.",
+      "hypotheses": "The families live on ground sets of the same size. Identifications with the standard finite set turn the source bijection into a permutation.",
+      "nonvacuity": "Each geometry is isomorphic to itself via the identity permutation, so every eligible geometry determines a class.",
+      "quantifiers": "An isomorphism is witnessed by a single permutation, and its preservation and reflection condition is required for every subset of the ground set.",
+      "scope_and_credit": "The definition is from the second footnote on printed page three of the original paper by Cantone, Doignon, Giarlotta, and Watson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons, the empty set and the whole ground set are outside the theorem’s candidate range. Ground sets with one or two points therefore give primitive geometries.",
+      "clause": "primitive-and-eligible-fiber",
+      "conclusion": "The source equivalence between a nontrivial resolution and the presence of a shrinkable set gives exactly the negated existential used in the numerator.",
+      "definitions": "A nontrivial resolution has a base and at least one fiber with more than one point. A shrinkable set is such a fiber in a nontrivial resolution.",
+      "dependencies": "The equivalence uses both directions of the shrinkability theorem to connect each eligible witness with a nontrivial resolution.",
+      "hypotheses": "The ground set is finite and the family is a convex geometry. Properness and two distinct points give exactly the cardinality range of the source theorem.",
+      "nonvacuity": "Candidate subsets are available from size three on. The paper’s three-point classification contains both a primitive class and resolvable classes.",
+      "quantifiers": "Primitivity negates the existence of an eligible subset meeting both shrinkability requirements. Eligibility asks for two distinct members and properness.",
+      "scope_and_credit": "The resolution definition is on printed pages seven and eight. Primitivity and shrinkable sets are defined on page eleven by the four original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty intersection is allowed and the difference then equals the closed set. Full intersection gives a false antecedent.",
+      "clause": "shrinkability-first-condition",
+      "conclusion": "Whenever the intersection is unequal to the candidate, the resulting difference must still be a member of the closed family.",
+      "definitions": "Intersection tests containment of the fiber candidate and set difference removes exactly that candidate from the closed set.",
+      "dependencies": "The source theorem uses the conjunction of the first and second conditions to characterize shrinkability of an eligible candidate.",
+      "hypotheses": "The family is a convex geometry, the candidate is proper with at least two points, and the tested set is a closed member of the family.",
+      "nonvacuity": "The empty set is always closed and has empty intersection with an eligible candidate. Partial nonempty intersections are tested by the same implication.",
+      "quantifiers": "The requirement ranges over every closed set. Its antecedent is that the intersection with the candidate fails to contain the whole candidate.",
+      "scope_and_credit": "This is the first condition of the shrinkability theorem by the original authors on printed page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second set may miss the candidate entirely. The output then equals the already closed difference of the first set.",
+      "clause": "shrinkability-second-condition",
+      "conclusion": "With those antecedents the combined subset must be closed, exactly as in the second condition of the source characterization.",
+      "definitions": "Set nonemptiness expresses inequality with the empty set. The union combines the first set outside the candidate with the second set inside it.",
+      "dependencies": "The second condition operates jointly with the first. Transport by a permutation preserves differences, intersections, unions and nonemptiness.",
+      "hypotheses": "The candidate lies in the source size range. The first closed set meets it and its difference with the candidate is closed. The second set is any closed member.",
+      "nonvacuity": "Whenever the first set meets the candidate and has closed difference, taking the second equal to the first recovers the first set as an allowed output.",
+      "quantifiers": "Every ordered pair of closed sets is tested. The nonempty intersection and closed difference concern the first set, and the replacement slice comes from the second.",
+      "scope_and_credit": "This is the second condition of the shrinkability theorem by the original authors on printed page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both subtypes are empty at size zero. The resulting totalized value is confined to that single index, outside the source counting range.",
+      "clause": "isomorphism-class-counts",
+      "conclusion": "The real quotient divides the number of primitive isomorphism classes by the number of all isomorphism classes, casting before division.",
+      "definitions": "The two subtypes are quotiented by isomorphism on their closed families. Natural cardinality counts the elements of each resulting quotient.",
+      "dependencies": "Finiteness makes natural cardinality an ordinary class count. Isomorphism invariance makes the primitive classes exactly the corresponding subset of all classes.",
+      "hypotheses": "Both subtypes require positive size and the geometry axioms. The primitive subtype also requires the absence of an eligible shrinkable set.",
+      "nonvacuity": "Finitely many families of subsets give finite quotients. The family of all subsets gives a positive denominator at every positive size.",
+      "quantifiers": "At each positive natural size the denominator ranges over all geometries and the numerator ranges over exactly those satisfying the primitive predicate.",
+      "scope_and_credit": "The fourth item of Section Six explicitly distinguishes isomorphism classes from structures on labeled sets. This clause implements equal weighting of classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and other finite initial indices do not affect convergence. The separate counts at three and four points illustrate initial values.",
+      "clause": "limit-one",
+      "conclusion": "The proposition asserts the positive direction of the authors’ question, namely that the primitive fraction tends to one.",
+      "definitions": "Convergence to the real number one along the natural-number at-top filter is the eventual real absolute-error condition written in the manuscript.",
+      "dependencies": "The positive-error formulation follows from the real neighborhood filter and the tail description of the natural-number at-top filter.",
+      "hypotheses": "The sequence uses real division of the counts. Every positive index has positive denominator, and an eventual natural threshold can always be raised to at least one.",
+      "nonvacuity": "There are arbitrarily large positive natural indices, each with a finite nonempty denominator class set, so the assertion tests an actual sequence.",
+      "quantifiers": "Each positive real error admits a positive integer threshold such that the inequality holds at every integer size at least that threshold.",
+      "scope_and_credit": "The first arXiv version on printed page twenty-seven poses precisely this limit question. The shrinkability theorem and small-size enumeration supply background.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d46be0a74d42dec11938a23c86c6d81f94199f0c89c4f0421c4344d5bb34d4aa",
+  "repository": "lean4human/L4H-20261211-073354-63E4-PrimitiveConvexGeometryDensityUpToIsomorphism",
+  "reviewer_operation": "site-review-yEjwzZmlsKSdqf8kj7Nc7mymdv6bXWTTTbLJBIIJ9-M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors explicitly state two questions in the fourth item on printed page twenty-seven. The fixed manuscript takes the up-to-isomorphism question in full. The closed-family and isomorphism definitions, the nontrivial-resolution and shrinkability equivalence with both conditions, the separate class counts, and the limiting conclusion correspond to consecutive manuscript and target passages. The real positive-error formulation is equivalent to convergence to one. The labeled question belongs to its own entry. The authors’ small-size enumeration and the separate affine recognition questions concern different proof obligations.",
+  "source_digest": "01559f3ed58603a2bd1af02deb781847e8196b7faf138b35f3dd6bdf638c653f",
+  "target_id": "proposition"
+}
